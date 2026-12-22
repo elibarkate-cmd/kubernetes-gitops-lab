@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudops-service
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: cloudops-portal
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app: cloudops-portal
+  ports:
+    - name: http
+      port: {{ .Values.service.port }}
+      targetPort: http
+      protocol: TCP
